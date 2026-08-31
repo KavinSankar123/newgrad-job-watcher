@@ -1,0 +1,17 @@
+# Secret — the private launcher holds your Gmail App Password
+run.sh
+
+# Python virtual environment
+.venv/
+__pycache__/
+*.pyc
+
+# Runtime state and logs
+# (*.sqlite3* also covers the -wal / -shm sidecars WAL mode creates)
+*.sqlite3*
+*.log
+launchd.*.log
+
+# macOS / editor
+.DS_Store
+.claude/
