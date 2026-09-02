@@ -20,7 +20,7 @@ TEMPLATE="$REPO/com.newgradwatcher.plist.example"
 LAUNCHER="$REPO/run.sh"
 DOMAIN="gui/$(id -u)"
 
-usage() { sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
+usage() { awk 'NR>1 && /^#/ {sub(/^# ?/,""); print; next} NR>1 {exit}' "$0"; exit "${1:-0}"; }
 
 cmd="${1:-}"; shift || true
 
